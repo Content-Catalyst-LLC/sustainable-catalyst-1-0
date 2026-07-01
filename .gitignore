@@ -1,0 +1,31 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node/PHP build artifacts
+node_modules/
+vendor/
+.cache/
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# WordPress local files
+wp-config.php
+wp-content/uploads/
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/

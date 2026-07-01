@@ -1,0 +1,694 @@
+/* ============================================================
+   Sustainable Catalyst Platform v0.1.1
+   Channel / Research Library aligned style system
+   Scoped to plugin surfaces: .scp-platform-shell and .scp-home-cta
+   ============================================================ */
+
+.scp-platform-shell,
+.scp-home-cta {
+  --scp-red: #ff0000;
+  --scp-red-dark: #a80000;
+  --scp-black: #000000;
+  --scp-ink: #111111;
+  --scp-text: #333333;
+  --scp-muted: #666666;
+  --scp-border: #d8d1c4;
+  --scp-border-soft: #e8dfcf;
+  --scp-cream: #f8f3e8;
+  --scp-parchment: #fbf7ef;
+  --scp-white: #ffffff;
+  --scp-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
+  --scp-max: 1180px;
+
+  max-width: var(--scp-max);
+  margin: 1.75rem auto 3rem;
+  padding: 0;
+  color: var(--scp-text);
+  background: var(--scp-white);
+  border: 1px solid var(--scp-border);
+  border-top: 7px solid var(--scp-black);
+  box-shadow: none;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.scp-platform-shell,
+.scp-platform-shell *,
+.scp-home-cta,
+.scp-home-cta * {
+  box-sizing: border-box;
+}
+
+.scp-platform-shell a,
+.scp-home-cta a {
+  color: var(--scp-black);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.scp-platform-shell a:hover,
+.scp-platform-shell a:focus-visible,
+.scp-home-cta a:hover,
+.scp-home-cta a:focus-visible {
+  color: var(--scp-red);
+}
+
+.scp-platform-shell p,
+.scp-platform-shell li,
+.scp-home-cta p,
+.scp-home-cta li {
+  color: var(--scp-text);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.scp-platform-shell ul,
+.scp-platform-shell ol,
+.scp-home-cta ul,
+.scp-home-cta ol {
+  margin-left: 1.15rem;
+}
+
+/* Header / hero */
+
+.scp-hero {
+  position: relative;
+  padding: 1.85rem 1.35rem 1.55rem;
+  background: var(--scp-white);
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.scp-hero::after,
+.scp-home-cta-inner::after {
+  content: "";
+  display: block;
+  width: 160px;
+  height: 5px;
+  margin-top: 1.05rem;
+  background: var(--scp-red);
+}
+
+.scp-kicker,
+.scp-section-kicker,
+.scp-card-label {
+  display: block;
+  margin: 0 0 0.55rem;
+  color: var(--scp-red-dark);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.scp-hero h2,
+.scp-home-cta h2 {
+  max-width: 980px;
+  margin: 0 0 0.78rem;
+  color: var(--scp-black);
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+}
+
+.scp-hero-subtitle,
+.scp-home-cta > p,
+.scp-home-cta-inner > p:not(.scp-kicker) {
+  max-width: 900px;
+  margin: 0 0 1rem;
+  color: var(--scp-ink);
+  font-size: clamp(1.08rem, 1.8vw, 1.28rem) !important;
+  line-height: 1.58 !important;
+  font-weight: 700;
+}
+
+.scp-governance-note {
+  display: block;
+  max-width: 930px;
+  margin: 1.1rem 0 0;
+  padding: 1rem 1.1rem;
+  color: var(--scp-muted);
+  background: var(--scp-parchment);
+  border: 1px solid var(--scp-border);
+  border-left: 4px solid var(--scp-red);
+  font-size: 0.94rem;
+  line-height: 1.62;
+}
+
+.scp-hero-actions,
+.scp-actions-row,
+.scp-output-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1.15rem;
+}
+
+/* Buttons match Library / Channel restraint, not glossy SaaS pills */
+
+.scp-button,
+.scp-platform-shell button.scp-button,
+.scp-home-cta .scp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.76rem 1.05rem;
+  border: 1px solid var(--scp-black);
+  border-radius: 0;
+  background: var(--scp-white);
+  color: var(--scp-black) !important;
+  cursor: pointer;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
+  line-height: 1.1;
+  text-decoration: none !important;
+}
+
+.scp-button:hover:not(:disabled),
+.scp-button:focus-visible:not(:disabled) {
+  background: var(--scp-black);
+  border-color: var(--scp-black);
+  color: var(--scp-white) !important;
+  transform: translateY(-1px);
+}
+
+.scp-button:disabled {
+  opacity: 0.46;
+  cursor: not-allowed;
+}
+
+.scp-button-primary {
+  background: var(--scp-black) !important;
+  color: var(--scp-white) !important;
+}
+
+.scp-button-primary:hover:not(:disabled),
+.scp-button-primary:focus-visible:not(:disabled) {
+  background: var(--scp-red) !important;
+  border-color: var(--scp-red) !important;
+}
+
+.scp-button-secondary {
+  background: var(--scp-white) !important;
+  border-color: var(--scp-black) !important;
+  color: var(--scp-black) !important;
+}
+
+.scp-button-light {
+  background: var(--scp-parchment) !important;
+  border-color: var(--scp-border) !important;
+  color: var(--scp-black) !important;
+}
+
+.scp-button-light:hover:not(:disabled),
+.scp-button-light:focus-visible:not(:disabled),
+.scp-button-secondary:hover:not(:disabled),
+.scp-button-secondary:focus-visible:not(:disabled) {
+  background: var(--scp-black) !important;
+  border-color: var(--scp-black) !important;
+  color: var(--scp-white) !important;
+}
+
+/* Feature cards */
+
+.scp-platform-grid,
+.scp-results-grid,
+.scp-chart-grid,
+.scp-audit-grid,
+.scp-methodology-grid,
+.scp-home-cta-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--scp-border);
+  border-top: 1px solid var(--scp-border);
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.scp-platform-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.scp-card,
+.scp-methodology-grid > div,
+.scp-home-cta-grid > article {
+  min-width: 0;
+  background: var(--scp-white);
+  border: 0;
+  box-shadow: none;
+  padding: 1.25rem;
+}
+
+.scp-platform-grid .scp-card:nth-child(odd),
+.scp-methodology-grid > div:nth-child(odd),
+.scp-home-cta-grid > article:nth-child(odd) {
+  background: var(--scp-parchment);
+}
+
+.scp-card h3,
+.scp-card h4,
+.scp-methodology h3,
+.scp-methodology h4,
+.scp-panel-header h3,
+.scp-home-cta h3 {
+  margin: 0 0 0.62rem;
+  color: var(--scp-black);
+  font-family: Helvetica, Arial, sans-serif;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.scp-card h3 { font-size: 1.16rem; }
+.scp-card h4 { font-size: 1.02rem; }
+
+.scp-card p,
+.scp-card li,
+.scp-methodology p,
+.scp-panel-header p,
+.scp-roadmap li,
+.scp-muted {
+  color: var(--scp-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.scp-card p:last-child,
+.scp-panel-header p:last-child,
+.scp-methodology p:last-child {
+  margin-bottom: 0;
+}
+
+/* Workbench */
+
+.scp-workbench {
+  background: var(--scp-white);
+  border-top: 1px solid var(--scp-border);
+}
+
+.scp-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  background: var(--scp-border);
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.scp-tab {
+  min-width: 132px;
+  min-height: 58px;
+  padding: 0.72rem 0.8rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--scp-white);
+  color: var(--scp-black);
+  cursor: pointer;
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 0.79rem;
+  font-weight: 900;
+  line-height: 1.18;
+  text-align: left;
+}
+
+.scp-tab:nth-child(odd) {
+  background: var(--scp-parchment);
+}
+
+.scp-tab:hover,
+.scp-tab:focus-visible,
+.scp-tab.is-active {
+  background: var(--scp-black);
+  color: var(--scp-white);
+}
+
+.scp-tab-panel {
+  display: none;
+  padding: 1.35rem;
+}
+
+.scp-tab-panel.is-active {
+  display: block;
+}
+
+.scp-panel-header {
+  max-width: 900px;
+  margin-bottom: 1.3rem;
+  padding-bottom: 0.95rem;
+  border-bottom: 1px solid var(--scp-border);
+}
+
+.scp-panel-header h3,
+.scp-methodology h3 {
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+}
+
+.scp-panel-header h3::after,
+.scp-methodology h3::after {
+  content: "";
+  display: block;
+  width: 68px;
+  height: 3px;
+  margin-top: 0.62rem;
+  background: var(--scp-red);
+}
+
+/* Forms */
+
+.scp-form-grid,
+.scp-calculator-layout {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.scp-wide-label,
+.scp-form-grid label,
+.scp-input-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  margin: 0 0 0.85rem;
+  color: var(--scp-black);
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+.scp-platform-shell input,
+.scp-platform-shell select,
+.scp-platform-shell textarea {
+  width: 100%;
+  border: 1px solid var(--scp-border);
+  border-radius: 0;
+  background: var(--scp-white);
+  color: var(--scp-ink);
+  padding: 0.76rem 0.82rem;
+  font: inherit;
+  font-weight: 500;
+}
+
+.scp-platform-shell input:focus,
+.scp-platform-shell select:focus,
+.scp-platform-shell textarea:focus {
+  outline: 3px solid rgba(255, 0, 0, 0.18);
+  border-color: var(--scp-black);
+}
+
+.scp-platform-shell textarea {
+  resize: vertical;
+}
+
+.scp-platform-shell input[type="range"] {
+  padding: 0;
+  accent-color: var(--scp-red);
+}
+
+.scp-ai-disabled-note {
+  margin-top: 1rem;
+  padding: 0.95rem 1rem;
+  background: var(--scp-parchment);
+  border: 1px solid var(--scp-border);
+  border-left: 4px solid var(--scp-red);
+}
+
+/* Calculators and metrics */
+
+.scp-calculator-layout {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  background: transparent;
+}
+
+.scp-calculator-layout .scp-card {
+  border: 1px solid var(--scp-border);
+}
+
+.scp-results-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.15rem;
+}
+
+.scp-metric-card {
+  min-height: 132px;
+  padding: 1.05rem;
+  background: var(--scp-white);
+  border: 0;
+  color: var(--scp-black);
+}
+
+.scp-metric-card:nth-child(odd) {
+  background: var(--scp-parchment);
+}
+
+.scp-metric-card span {
+  display: block;
+  color: var(--scp-red-dark);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.scp-metric-card strong {
+  display: block;
+  margin: 0.85rem 0 0.35rem;
+  color: var(--scp-black);
+  font-size: clamp(1.45rem, 3.7vw, 2.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.scp-metric-card small {
+  color: var(--scp-muted);
+  font-weight: 700;
+}
+
+.scp-chart-grid {
+  grid-template-columns: 1fr 1fr;
+  background: transparent;
+  border: 0;
+  gap: 1rem;
+}
+
+.scp-chart-card {
+  border: 1px solid var(--scp-border);
+}
+
+.scp-chart-card canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background: var(--scp-white);
+  border: 1px solid var(--scp-border-soft);
+}
+
+/* Output */
+
+.scp-output-toolbar {
+  margin: 0 0 1rem;
+}
+
+.scp-brief-output {
+  min-height: 360px;
+  padding: 1.2rem;
+  color: var(--scp-text);
+  background: var(--scp-white);
+  border: 1px solid var(--scp-border);
+  border-top: 3px solid var(--scp-black);
+  line-height: 1.66;
+}
+
+.scp-brief-output h2,
+.scp-brief-output h3,
+.scp-brief-output h4 {
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  color: var(--scp-black);
+  letter-spacing: -0.025em;
+}
+
+.scp-brief-output h2:first-child,
+.scp-brief-output h3:first-child {
+  margin-top: 0;
+}
+
+.scp-brief-output ul,
+.scp-brief-output ol {
+  padding-left: 1.25rem;
+}
+
+.scp-brief-output code {
+  padding: 0.1rem 0.25rem;
+  background: var(--scp-parchment);
+  border: 1px solid var(--scp-border-soft);
+}
+
+/* Audit, methodology, roadmap */
+
+.scp-audit-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.scp-audit-grid ul {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.scp-methodology {
+  padding: 1.35rem;
+  background: var(--scp-white);
+  border-top: 1px solid var(--scp-border);
+}
+
+.scp-methodology-grid,
+.scp-home-cta-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1rem;
+}
+
+.scp-roadmap {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--scp-border);
+  border: 1px solid var(--scp-border);
+}
+
+.scp-roadmap li {
+  margin: 0;
+  padding: 1rem;
+  background: var(--scp-white);
+  color: var(--scp-muted);
+  border-left: 4px solid var(--scp-red);
+}
+
+.scp-roadmap li:nth-child(odd) {
+  background: var(--scp-parchment);
+}
+
+/* Homepage CTA */
+
+.scp-home-cta {
+  padding: 0;
+}
+
+.scp-home-cta-inner {
+  padding: 1.8rem 1.35rem 1.45rem;
+}
+
+.scp-home-cta h2 {
+  max-width: 950px;
+  font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+}
+
+.scp-home-cta-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.35rem 0 1rem;
+}
+
+/* Loading state */
+
+.scp-loading {
+  position: relative;
+  opacity: 0.74;
+}
+
+.scp-loading::after {
+  content: "Generating…";
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  padding: 0.38rem 0.62rem;
+  background: var(--scp-black);
+  color: var(--scp-white);
+  border: 1px solid var(--scp-black);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.scp-platform-shell a:focus-visible,
+.scp-platform-shell button:focus-visible,
+.scp-home-cta a:focus-visible,
+.scp-home-cta button:focus-visible {
+  outline: 3px solid rgba(255, 0, 0, 0.3);
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .scp-tabs {
+    grid-template-columns: repeat(3, minmax(132px, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .scp-platform-grid,
+  .scp-form-grid,
+  .scp-calculator-layout,
+  .scp-results-grid,
+  .scp-chart-grid,
+  .scp-audit-grid,
+  .scp-methodology-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .scp-platform-shell,
+  .scp-home-cta {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .scp-hero,
+  .scp-tab-panel,
+  .scp-methodology,
+  .scp-home-cta-inner {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .scp-platform-grid,
+  .scp-form-grid,
+  .scp-calculator-layout,
+  .scp-results-grid,
+  .scp-chart-grid,
+  .scp-audit-grid,
+  .scp-methodology-grid,
+  .scp-home-cta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .scp-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .scp-tab {
+    min-width: 0;
+  }
+
+  .scp-hero-actions,
+  .scp-actions-row,
+  .scp-output-toolbar {
+    align-items: stretch;
+  }
+
+  .scp-button,
+  .scp-platform-shell button.scp-button,
+  .scp-home-cta .scp-button {
+    width: 100%;
+  }
+}
